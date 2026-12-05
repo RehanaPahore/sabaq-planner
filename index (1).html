@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LessonCraft – Lesson Plan Generator (English · اردو · سنڌي)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Nastaliq+Urdu&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--tx:#241f3a;--mut:#6b6788;--bd:#e3defa;--in:#f8f6ff;--ac:#7c4dff;--g1:#7c4dff;--g2:#ff4d8d;--g3:#ff9d3d}
+@media(prefers-color-scheme:dark){:root{--bg:#14121f;--card:#1f1b33;--tx:#f1eeff;--mut:#a9a4c9;--bd:#352f57;--in:#171428}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Poppins",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body.rtl{direction:rtl;font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",system-ui,sans-serif;line-height:2}
+body.rtl.ur{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;line-height:2.3}
+.hero{background:linear-gradient(120deg,var(--g1),var(--g2) 60%,var(--g3));color:#fff;padding:34px 16px 70px;text-align:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero:before{width:220px;height:220px;top:-80px;left:-50px}.hero:after{width:300px;height:300px;bottom:-170px;right:-70px}
+.hero h1{margin:0;font-size:2rem;position:relative}.hero p{margin:8px auto 0;max-width:620px;opacity:.95;position:relative}
+.w{max-width:900px;margin:-48px auto 0;padding:0 14px 50px;position:relative}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 22px rgba(124,77,255,.12)}
+.lang{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:12px}
+.lang span{font-size:.85rem;color:var(--mut)}
+.lb{border:2px solid var(--bd);background:var(--in);color:var(--tx);padding:7px 16px;border-radius:30px;cursor:pointer;font:inherit;font-weight:600}
+.lb.on{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.g{grid-template-columns:1fr}.hero h1{font-size:1.5rem}}
+label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:10px 12px;border:2px solid var(--bd);border-radius:10px;background:var(--in);color:var(--tx);font:inherit}
+input:focus,select:focus{outline:none;border-color:var(--ac)}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+.chip{border:2px solid var(--bd);border-radius:14px;background:var(--in);color:var(--tx);cursor:pointer;font:inherit;font-size:.88rem;padding:10px 8px;text-align:center;transition:.15s}
+.chip b{display:block;font-size:1.5rem}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.sd{font-size:.9rem;color:var(--mut);margin:10px 0 0}
+.p{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;border:0;padding:13px 24px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;margin-top:16px;width:100%;font-size:1.05rem;box-shadow:0 8px 18px rgba(255,77,141,.3)}
+.p:hover{filter:brightness(1.08)}
+.s{background:var(--in);color:var(--ac);border:2px solid var(--bd);padding:7px 12px;border-radius:10px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.s:hover{border-color:var(--ac)}
+.ph{border:0;border-left:6px solid;border-radius:16px;color:var(--tx)}
+body.rtl .ph{border-left:0;border-right:6px solid}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.top h2{margin:0;font-size:1.1rem}
+.min{color:#fff;padding:3px 12px;border-radius:14px;font-size:.82rem;font-weight:700}
+.act{margin:10px 0 0;padding:12px;background:var(--card);border-radius:12px;font-size:.93rem}
+.bar{display:flex;height:16px;border-radius:10px;overflow:hidden;margin:12px 0}
+.bar i{display:block}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.q{margin:6px 0;padding:8px 12px;background:var(--in);border-radius:10px;font-size:.93rem}
+.note{font-size:.82rem;color:var(--mut);margin-top:8px}
+#out{display:none}
+#gt{text-align:center;margin-top:6px}
+.goog-te-gadget{font-size:.8rem!important}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:10px}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>📘 <span data-i="title">LessonCraft</span></h1>
+<p data-i="sub">Pick a teaching style, enter your topic, and get a timed lesson plan with ready-to-use activities.</p>
+</div>
+
+<div class="w">
+<div class="card">
+<div class="lang">
+<span>🌐</span>
+<button class="lb on" data-l="en">English</button>
+<button class="lb" data-l="ur">اردو</button>
+<button class="lb" data-l="sd">سنڌي</button>
+</div>
+<div class="g">
+<div><label data-i="topic">Topic</label><input id="topic" value="Photosynthesis"></div>
+<div><label data-i="subject">Subject</label><select id="subj"><option>Science</option><option>Mathematics</option><option>English</option><option>History</option><option>Computer Science</option><option>Islamiat</option><option>Other</option></select></div>
+<div><label data-i="grade">Grade / level</label><input id="grade" value="Grade 8"></div>
+<div><label data-i="dur">Duration (minutes)</label><select id="dur"><option>30</option><option selected>45</option><option>60</option><option>90</option></select></div>
+</div>
+<div style="margin-top:12px"><label data-i="obj">Learning objective (optional)</label><input id="obj"></div>
+<div style="margin-top:14px"><label data-i="style">Teaching style</label><div class="styles" id="styles"></div><p class="sd" id="sdesc"></p></div>
+<button class="p" id="go" data-i="go">✨ Generate lesson plan</button>
+</div>
+
+<div id="out">
+<div class="card">
+<h2 id="ttl" style="margin:0"></h2><div id="meta" class="note" style="margin:2px 0 0"></div>
+<div class="bar" id="bar"></div>
+<div id="objl" class="q"></div>
+<div class="tools">
+<button class="s" id="shuf">🔀 <span data-i="shuf">Shuffle all activities</span></button>
+<button class="s" id="cp">📋 <span data-i="cp">Copy plan</span></button>
+<button class="s" id="qz">❓ <span data-i="qz">Exit-ticket questions</span></button>
+</div>
+<div id="qbox"></div>
+<div class="note" id="tstat"></div>
+</div>
+<div id="phs"></div>
+</div>
+
+<div class="card" style="text-align:center">
+<div class="note" style="margin:0 0 6px">🌍 Google Translate (whole page)</div>
+<div id="gt"></div>
+</div>
+<footer>Made for a final year project · LessonCraft</footer>
+</div>
+
+<script>
+/* ---------- UI strings ---------- */
+const I={
+en:{title:"LessonCraft",sub:"Pick a teaching style, enter your topic, and get a timed lesson plan with ready-to-use activities.",topic:"Topic",subject:"Subject",grade:"Grade / level",dur:"Duration (minutes)",obj:"Learning objective (optional)",style:"Teaching style",go:"✨ Generate lesson plan",shuf:"Shuffle all activities",cp:"Copy plan",qz:"Exit-ticket questions",another:"Another activity",min:"min",objL:"Objective",copied:"Copied!",exit:"Exit ticket"},
+ur:{title:"لیسن کرافٹ",sub:"تدریسی انداز منتخب کریں، موضوع لکھیں اور سرگرمیوں کے ساتھ وقت کے مطابق سبق کا منصوبہ حاصل کریں۔",topic:"موضوع",subject:"مضمون",grade:"جماعت / سطح",dur:"دورانیہ (منٹ)",obj:"سیکھنے کا مقصد (اختیاری)",style:"تدریسی انداز",go:"✨ سبق کا منصوبہ بنائیں",shuf:"تمام سرگرمیاں بدلیں",cp:"منصوبہ کاپی کریں",qz:"اختتامی سوالات",another:"دوسری سرگرمی",min:"منٹ",objL:"مقصد",copied:"کاپی ہو گیا!",exit:"اختتامی سوالات"},
+sd:{title:"ليسن ڪرافٽ",sub:"تدريسي انداز چونڊيو، موضوع لکو ۽ سرگرمين سان گڏ وقت مطابق سبق جو منصوبو حاصل ڪريو.",topic:"موضوع",subject:"مضمون",grade:"درجو / سطح",dur:"مدو (منٽ)",obj:"سکيا جو مقصد (اختياري)",style:"تدريسي انداز",go:"✨ سبق جو منصوبو ٺاهيو",shuf:"سڀ سرگرميون مٽايو",cp:"منصوبو ڪاپي ڪريو",qz:"پڄاڻيءَ جا سوال",another:"ٻي سرگرمي",min:"منٽ",objL:"مقصد",copied:"ڪاپي ٿي ويو!",exit:"پڄاڻيءَ جا سوال"}};
+const ACT={
+hook:["Mystery object: show an image or item related to {t} and let students guess the link.","Quick poll: ask a surprising yes/no question about {t} and show hands.","30-second story: tell a short real-life story that connects to {t}.","Think-pair-share: ask “What do you already know about {t}?”"],
+explore:["Gallery walk: post 4 stations about {t}; groups rotate and add notes.","Mini experiment or demo: students predict, observe, and record what happens.","Jigsaw: each group studies one part of {t}, then teaches the others.","Sort and classify: groups sort cards of terms or examples about {t}."],
+explain:["Mini-lecture (8 minutes max) with a labelled diagram of {t}.","Concept map: build one on the board together, adding student ideas.","Worked example: solve one problem step by step, thinking aloud.","Short video clip with two pause-and-discuss questions."],
+practice:["Pair practice: partners solve 3 tasks on {t} and check each other.","Stations: three levels of difficulty, students choose and move.","Quiz relay: teams answer questions on {t} to earn points.","Role play: students act out a process or scenario about {t}."],
+assess:["Exit ticket: 3 questions on {t}, handed in at the door.","Thumbs up, sideways or down check, then clarify the weak spots.","One-minute paper: “The main idea of {t} is… because…”","Mini whiteboard quiz: everyone shows their answer at once."],
+reflect:["3-2-1: three things learned, two questions, one connection to real life.","Muddiest point: students write what is still unclear about {t}.","Turn and tell: explain {t} to a partner in 30 seconds.","Headline: write a newspaper headline that sums up today’s lesson."]};
+const ST={
+"5E Model":{e:"🔬",c:"#7c4dff",d:"Engage, Explore, Explain, Elaborate, Evaluate. Great for science and concept learning.",p:[["Engage",10,"hook","Spark curiosity and surface prior knowledge."],["Explore",25,"explore","Students investigate before being told the answer."],["Explain",25,"explain","Name concepts and clear up misconceptions."],["Elaborate",25,"practice","Apply the idea to a new situation."],["Evaluate",15,"assess","Check understanding and give feedback."]]},
+"Direct Instruction":{e:"👩‍🏫",c:"#2979ff",d:"Teacher-led “I do, we do, you do”. Best for skills and procedures.",p:[["Warm-up and objective",10,"hook","Review the last lesson and state today’s goal."],["I do",25,"explain","Model the skill clearly."],["We do",25,"practice","Guided practice with the class."],["You do",25,"practice","Independent practice."],["Closure",15,"assess","Quick check and summary."]]},
+"Inquiry-Based":{e:"🔍",c:"#00b894",d:"Students lead with questions and investigations.",p:[["Question",15,"hook","Pose a driving question."],["Investigate",40,"explore","Students gather evidence."],["Share findings",25,"reflect","Groups present and compare."],["Conclude",20,"assess","Link evidence back to the question."]]},
+"Flipped Classroom":{e:"🔄",c:"#ff7a00",d:"Content is learned at home; class time is for practice and discussion.",p:[["Homework recap",10,"hook","Check the pre-class video or reading."],["Clarify",20,"explain","Answer questions from the pre-work."],["Apply",45,"practice","Problem-solving and group tasks."],["Show learning",15,"assess","Quick check."],["Wrap-up",10,"reflect","Preview next pre-work."]]},
+"Project-Based":{e:"🛠️",c:"#e91e63",d:"Teams work toward a real product. This plan covers one work session.",p:[["Launch and goals",15,"hook","Revisit the project and set session goals."],["Build",50,"explore","Teams work on the project."],["Peer feedback",20,"reflect","Teams exchange feedback."],["Next steps",15,"assess","Log progress and plan ahead."]]},
+"Cooperative Learning":{e:"🤝",c:"#00a8cc",d:"Structured group roles and shared goals.",p:[["Hook",10,"hook","Introduce the topic."],["Teach the basics",20,"explain","Short input from the teacher."],["Group task",40,"explore","Roles: leader, recorder, speaker, timekeeper."],["Group share",15,"reflect","Each group reports back."],["Individual check",15,"assess","Everyone shows individual understanding."]]}};
+const COL=["#7c4dff","#ff4d8d","#ff9d3d","#00b894","#2979ff"];
+let sel="5E Model",plan=null,lang="en",T=null,busy=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pick=(k,t,ex)=>{const a=ACT[k].map(x=>x.replace(/\{t\}/g,t)).filter(x=>x!==ex);return a[Math.floor(Math.random()*a.length)]};
+
+/* ---------- UI language ---------- */
+function setLang(l){
+lang=l;document.body.classList.toggle("rtl",l!=="en");document.body.classList.toggle("ur",l==="ur");
+document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(e=>{const v=I[l][e.dataset.i];if(v)e.textContent=v});
+document.querySelectorAll(".lb").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+document.title="LessonCraft · "+I[l].title;
+T=null;if(plan){render();if(l!=="en")translatePlan()}
+}
+document.querySelectorAll(".lb").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---------- Plan translation (MyMemory free API) ---------- */
+const cache={};
+async function tr(txt,l){
+const key=l+"|"+txt;if(cache[key])return cache[key];
+const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(txt)+"&langpair=en|"+l);
+const j=await r.json();const out=j&&j.responseData&&j.responseData.translatedText;
+if(!out||/MYMEMORY WARNING|INVALID/i.test(out))throw new Error("tr");
+return cache[key]=out;
+}
+async function translatePlan(){
+const my=++busy,p=plan,l=lang;$("tstat").textContent="⏳ …";
+try{
+const items=[p.obj,p.t,...p.ph.flatMap(x=>[x.n,x.d,x.a])];
+const out=await Promise.all(items.map(s=>tr(s,l)));
+if(my!==busy)return;
+T={obj:out[0],t:out[1],ph:p.ph.map((_,i)=>({n:out[2+i*3],d:out[3+i*3],a:out[4+i*3]}))};
+$("tstat").textContent="✅ Translated with MyMemory (machine translation – please review)";render();
+}catch(e){if(my===busy)$("tstat").textContent="⚠️ Could not translate (check internet). Use the Google Translate widget below."}
+}
+
+/* ---------- Generator ---------- */
+function drawChips(){
+$("styles").innerHTML=Object.entries(ST).map(([k,s])=>`<button class="chip ${k===sel?"on":""}" data-s="${k}" style="${k===sel?`background:${s.c}`:`border-color:${s.c}55`}"><b>${s.e}</b>${k}</button>`).join("");
+$("sdesc").textContent=ST[sel].d;
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel=b.dataset.s;drawChips()});
+}
+function gen(){
+const t=$("topic").value.trim()||"your topic",dur=+$("dur").value,st=ST[sel];let used=0;
+const ph=st.p.map((p,i)=>{const m=i===st.p.length-1?dur-used:(Math.round(dur*p[1]/100/5)*5||5);used+=m;return{n:p[0],m,k:p[2],d:p[3],a:pick(p[2],t)}});
+plan={t,subj:$("subj").value,g:$("grade").value,dur,st:sel,c:st.c,e:st.e,obj:$("obj").value.trim()||`Students will understand the key ideas of ${t} and apply them.`,ph};
+T=null;$("qbox").innerHTML="";render();$("out").style.display="block";
+if(lang!=="en")translatePlan();
+$("out").scrollIntoView({behavior:"smooth"});
+}
+function render(){
+const p=plan,U=I[lang];$("out").style.display="block";
+$("ttl").textContent=`${p.e} ${T?T.t:p.t} · ${p.st}`;
+$("meta").textContent=`${p.subj} · ${p.g} · ${p.dur} ${U.min}`;
+$("objl").innerHTML=`<b>🎯 ${U.objL}:</b> ${esc(T?T.obj:p.obj)}`;
+$("bar").innerHTML=p.ph.map((x,i)=>`<i title="${esc(x.n)}" style="width:${x.m/p.dur*100}%;background:${COL[i%5]}"></i>`).join("");
+$("phs").innerHTML=p.ph.map((x,i)=>{const c=COL[i%5],t=T?T.ph[i]:x;
+return`<div class="card ph" style="border-color:${c};background:linear-gradient(135deg,${c}22,var(--card) 55%)"><div class="top"><h2>${i+1}. ${esc(t.n)}</h2><span class="min" style="background:${c}">${x.m} ${U.min}</span></div><div class="note" style="margin:2px 0 0">${esc(t.d)}</div><div class="act">💡 ${esc(t.a)}</div><button class="s" style="margin-top:10px" data-i="${i}">🔀 ${U.another}</button></div>`}).join("");
+document.querySelectorAll("#phs button").forEach(b=>b.onclick=()=>{const x=p.ph[b.dataset.i];x.a=pick(x.k,p.t,x.a);T=null;render();if(lang!=="en")translatePlan()});
+}
+function text(){const p=plan,t=T;return`${p.e} ${t?t.t:p.t} (${p.st})\n${p.subj} · ${p.g} · ${p.dur} min\n${I[lang].objL}: ${t?t.obj:p.obj}\n\n`+p.ph.map((x,i)=>{const y=t?t.ph[i]:x;return`${i+1}. ${y.n} (${x.m} min)\n   ${y.d}\n   ${y.a}`}).join("\n\n")}
+
+$("go").onclick=gen;
+$("shuf").onclick=()=>{if(!plan)return;plan.ph.forEach(x=>x.a=pick(x.k,plan.t,x.a));T=null;render();if(lang!=="en")translatePlan()};
+$("cp").onclick=async()=>{if(!plan)return;const b=$("cp").lastElementChild;const old=b.textContent;try{await navigator.clipboard.writeText(text());b.textContent=I[lang].copied}catch(e){b.textContent="✖"}setTimeout(()=>b.textContent=old,1800)};
+$("qz").onclick=async()=>{if(!plan)return;const t=plan.t;
+let q=[`In your own words, what is ${t}?`,`Give one real-life example of ${t}.`,`What is one thing about ${t} that is still unclear?`,`Why does ${t} matter?`,`Write one true statement about ${t} and explain it.`].sort(()=>Math.random()-.5).slice(0,3);
+if(lang!=="en"){try{q=await Promise.all(q.map(s=>tr(s,lang)))}catch(e){}}
+$("qbox").innerHTML=`<b>📝 ${I[lang].exit}</b>`+q.map((x,i)=>`<div class="q">${i+1}. ${esc(x)}</div>`).join("")};
+
+/* ---------- Google Translate widget (works once hosted online) ---------- */
+function gtInit(){new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,ur,sd,ar,hi,pa,ps",layout:google.translate.TranslateElement.InlineLayout.SIMPLE},"gt")}
+const gs=document.createElement("script");gs.src="https://translate.google.com/translate_a/element.js?cb=gtInit";gs.async=true;document.head.appendChild(gs);
+
+drawChips();setLang("en");
+</script>
+</body>
+</html>
